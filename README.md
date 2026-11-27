@@ -6,8 +6,10 @@ directory: no global uv or git config, nothing changed outside it.
 ## Install
 
 ```bash
-./run --sync      # 172 packages, .venv ~23 GB
+./run --sync
 ```
+
+172 packages, `.venv` ~23 GB.
 
 ## Run
 
