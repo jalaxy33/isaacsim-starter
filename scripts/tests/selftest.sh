@@ -86,6 +86,17 @@ PATH="$tmp/fakebin:$PATH" bash -c '. "$1/arch-shim.sh"' _ "$tmp/fake/scripts" 2>
 expect "an Ubuntu-like system creates no symlinks" "$(ls -A "$tmp/fake/.local/lib" | wc -l)" "0"
 expect "and the shim stays quiet there" "$(wc -c < "$tmp/shim.err")" "0"
 
+# The bundled ROS 2 libs live inside the venv; env.sh must wire them up, and must not
+# override a caller that already sourced a real ROS.
+mkdir -p "$tmp/ros2/scripts" \
+  "$tmp/ros2/.venv/lib/python3.12/site-packages/isaacsim/exts/isaacsim.ros2.core/humble/lib"
+cp scripts/env.sh scripts/git-mirror.sh scripts/arch-shim.sh "$tmp/ros2/scripts/"
+run bash -c 'cd "$1" && . scripts/env.sh && printf "%s %s" "$ROS_DISTRO" "${LD_LIBRARY_PATH%%:*}"' _ "$tmp/ros2"
+expect "the bundled ROS 2 is wired up" "$out" \
+  "humble $tmp/ros2/.venv/lib/python3.12/site-packages/isaacsim/exts/isaacsim.ros2.core/humble/lib"
+run env ROS_DISTRO=jazzy bash -c 'cd "$1" && . scripts/env.sh && printf %s "$ROS_DISTRO"' _ "$tmp/ros2"
+expect "an already-sourced ROS wins" "$out" "jazzy"
+
 # --- entry points -----------------------------------------------------------
 
 run ./run --help
