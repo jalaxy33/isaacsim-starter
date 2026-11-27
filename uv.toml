@@ -1,0 +1,19 @@
+# Machine-local indexes, this project only: nearest uv.toml wins, user config untouched.
+# Isaac Sim lives only on NVIDIA's index; Tencent serves the rest.
+
+index-strategy = "unsafe-best-match"
+
+# .venv and the cache are on different filesystems: hardlinking always fails and warns.
+link-mode = "copy"
+
+[[index]]
+url = "https://mirrors.cloud.tencent.com/pypi/simple"
+default = true
+
+[[index]]
+url = "https://pypi.nvidia.cn"
+explicit = false
+
+[[index]]
+url = "https://pypi.nvidia.com"
+explicit = false

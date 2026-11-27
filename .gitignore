@@ -1,0 +1,6 @@
+.venv/
+.local/
+ucode.elf
+imgui.ini
+*.log
+**/__pycache__/

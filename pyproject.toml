@@ -1,0 +1,10 @@
+[project]
+name = "isaacsim-starter"
+version = "0.1.0"
+description = "Isaac Sim on its own: environment template for scripts against Kit, no Isaac Lab."
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    # all = every extension in the SDK; extscache = the prebuilt extension cache that
+    # otherwise gets compiled on first run.
+    "isaacsim[all,extscache]==6.2.0.0",
+]
